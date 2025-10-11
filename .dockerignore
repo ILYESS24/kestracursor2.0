@@ -1,11 +1,11 @@
 # Docker ignore file for ALL AI Railway deployment
 
-# Build artifacts
-build/
+# Build artifacts (keep gradle wrapper and build files)
 .gradle/
-gradle/
-gradlew
-gradlew.bat
+build/libs/
+build/classes/
+build/tmp/
+build/reports/
 
 # IDE files
 .idea/
@@ -48,7 +48,7 @@ temp/
 *.tmp
 *.log
 
-# Node modules (for UI)
+# Node modules (for UI) - but keep source files
 ui/node_modules/
 ui/dist/
 ui/build/

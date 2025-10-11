@@ -1,3 +1,25 @@
+# Multi-stage build for ALL AI
+FROM eclipse-temurin:21-jdk-jammy AS builder
+
+WORKDIR /app
+
+# Install Node.js for frontend build
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
+    apt-get install -y nodejs
+
+# Copy Gradle wrapper and build files
+COPY gradlew gradlew.bat ./
+COPY gradle/ gradle/
+COPY build.gradle settings.gradle ./
+
+# Copy source code
+COPY . .
+
+# Build the application
+RUN chmod +x ./gradlew && \
+    ./gradlew build --no-daemon
+
+# Runtime stage
 FROM eclipse-temurin:21-jre-jammy
 
 ARG ALL_AI_PLUGINS=""
@@ -20,8 +42,8 @@ RUN apt-get update -y && \
     rm -rf /var/lib/apt/lists/* /var/tmp/* /tmp/* && \
     curl -LsSf https://astral.sh/uv/0.6.17/install.sh | sh && mv /root/.local/bin/uv /bin && mv /root/.local/bin/uvx /bin
 
-# Copy the JAR file (this will be built by the CI/CD pipeline)
-COPY --chown=allai:allai build/libs/allai-*.jar /app/allai.jar
+# Copy the built JAR from builder stage
+COPY --from=builder --chown=allai:allai /app/build/libs/allai-*.jar /app/allai.jar
 
 # Make the JAR executable and create symlink
 RUN chmod +x /app/allai.jar && \
