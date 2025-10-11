@@ -1,9 +1,6 @@
 // Docker-specific build configuration that disables Git properties
 // This file is used to override the main build.gradle for Docker builds
 
-// Disable Git properties plugin completely
-gradle.startParameter.excludedTaskNames.add('generateGitProperties')
-
 // Alternative: disable the plugin at runtime
 System.setProperty('gitProperties.enabled', 'false')
 System.setProperty('gitProperties.generateGitPropertiesFile', 'false')
