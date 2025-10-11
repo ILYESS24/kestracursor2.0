@@ -80,4 +80,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=5 \
     CMD curl -f http://localhost:${PORT:-8080}/ping || exit 1
 
 # Default command (Railway will override with startCommand from railway.json)
-CMD ["java", "-jar", "/app/allai.jar", "server", "standalone"]
+CMD ["java", "-Xmx1g", "-XX:+UseG1GC", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/allai.jar", "server", "standalone"]

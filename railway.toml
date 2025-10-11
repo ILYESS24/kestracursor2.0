@@ -3,7 +3,7 @@ builder = "dockerfile"
 dockerfilePath = "Dockerfile.railway"
 
 [deploy]
-startCommand = "java -jar /app/allai.jar server standalone"
+startCommand = "java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom -jar /app/allai.jar server standalone"
 healthcheckPath = "/ping"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
@@ -20,6 +20,9 @@ variables = {
       server:
         port: ${PORT}
         host: 0.0.0.0
+        basic-auth:
+          username: admin@allai.io
+          password: Admin1234
       repository:
         type: postgres
       storage:
@@ -58,6 +61,9 @@ variables = {
       server:
         port: ${PORT}
         host: 0.0.0.0
+        basic-auth:
+          username: admin@allai.io
+          password: Admin1234
       repository:
         type: postgres
       storage:
