@@ -3,9 +3,12 @@ FROM eclipse-temurin:21-jdk-jammy AS builder
 
 WORKDIR /app
 
-# Install Node.js for frontend build
+# Install Node.js and Git for frontend build
 RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
-    apt-get install -y nodejs
+    apt-get update && \
+    apt-get install -y nodejs git && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
 # Copy Gradle wrapper and build files
 COPY gradlew gradlew.bat ./
