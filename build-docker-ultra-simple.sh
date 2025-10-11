@@ -14,11 +14,12 @@ sed -i 's/id "com.gorylenko.gradle-git-properties" version "2.5.3"//' build.grad
 # Also remove any apply plugin lines for git properties
 sed -i 's/apply plugin: "com.gorylenko.gradle-git-properties"//' build.gradle
 
-# Create a minimal .git directory just in case
-mkdir -p .git
-echo "ref: refs/heads/main" > .git/HEAD
-mkdir -p .git/refs/heads
-echo "0000000000000000000000000000000000000000" > .git/refs/heads/main
+# Create a real Git repository with a commit for Vite
+git init
+git config user.email "build@allai.io"
+git config user.name "ALL AI Build"
+git add .
+git commit -m "Initial commit for ALL AI build" || true
 
 # Build the application with minimal options
 chmod +x ./gradlew
