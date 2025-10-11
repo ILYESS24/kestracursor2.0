@@ -21,7 +21,7 @@ RUN apt-get update -y && \
 
 # Copy application files
 COPY --chown=allai:allai docker /
-COPY --chown=allai:allai build/libs/allai-*.jar /app/allai.jar
+COPY --chown=allai:allai build/railway/allai.jar /app/allai.jar
 
 # Make the JAR executable and create symlink
 RUN chmod +x /app/allai.jar && \
