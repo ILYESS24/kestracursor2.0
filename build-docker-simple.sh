@@ -20,11 +20,10 @@ echo "ref: refs/heads/main" > .git/HEAD
 mkdir -p .git/refs/heads
 echo "0000000000000000000000000000000000000000" > .git/refs/heads/main
 
-# Build the application with explicit exclusion
+# Build the application (no need to exclude generateGitProperties since plugin is removed)
 chmod +x ./gradlew
 ./gradlew buildForRailway --no-daemon \
-    --gradle-user-home=/tmp/gradle-home \
-    -x generateGitProperties
+    --gradle-user-home=/tmp/gradle-home
 
 # Restore original build.gradle
 mv build.gradle.backup build.gradle
