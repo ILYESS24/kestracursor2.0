@@ -4,14 +4,18 @@ dockerfilePath = "Dockerfile.railway"
 
 [deploy]
 startCommand = "java -jar /app/allai.jar server standalone"
-healthcheckPath = "/api/v1/health"
-healthcheckTimeout = 100
+healthcheckPath = "/ping"
+healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 10
 
 [environments.production]
 variables = { 
   ALL_AI_CONFIGURATION = """
+    micronaut:
+      server:
+        port: ${PORT}
+        host: 0.0.0.0
     allai:
       server:
         port: ${PORT}
@@ -46,6 +50,10 @@ variables = {
 [environments.staging]
 variables = { 
   ALL_AI_CONFIGURATION = """
+    micronaut:
+      server:
+        port: ${PORT}
+        host: 0.0.0.0
     allai:
       server:
         port: ${PORT}

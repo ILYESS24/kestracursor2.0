@@ -56,10 +56,10 @@ fi
 
 # Validate health check paths
 echo "🏥 Validating health check paths..."
-if grep -q "/api/v1/health" Dockerfile Dockerfile.railway railway.json railway.toml; then
-    echo "✅ Health check paths are correct"
+if grep -q "/ping" Dockerfile Dockerfile.railway railway.json railway.toml; then
+    echo "✅ Health check paths are correct (/ping)"
 else
-    echo "❌ Health check paths are incorrect"
+    echo "❌ Health check paths are incorrect (should be /ping)"
     exit 1
 fi
 
