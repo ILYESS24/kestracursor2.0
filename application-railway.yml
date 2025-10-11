@@ -48,6 +48,7 @@ flyway:
 
 logging:
   level:
-    io.allai: INFO
-    io.micronaut: INFO
-    org.h2: WARN
+    io.allai: DEBUG
+    io.micronaut: DEBUG
+    org.h2: DEBUG
+    root: DEBUG

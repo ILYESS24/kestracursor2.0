@@ -29,6 +29,18 @@ echo "RAILWAY_PUBLIC_DOMAIN: ${RAILWAY_PUBLIC_DOMAIN:-not set}"
 echo "⚙️ ALL_AI_CONFIGURATION:"
 echo "${ALL_AI_CONFIGURATION:-not set}"
 
+# Check if application.yml exists
+if [ -f "/app/application.yml" ]; then
+    echo "✅ application.yml found:"
+    cat /app/application.yml
+else
+    echo "❌ application.yml not found"
+fi
+
+# Check data directory
+echo "📁 Data directory:"
+ls -la /app/data/ || echo "Data directory not accessible"
+
 # Test JAR execution
 echo "🚀 Testing JAR execution..."
 java -jar /app/allai.jar --help || echo "JAR help command failed"
@@ -39,4 +51,6 @@ exec java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom \
     -Dmicronaut.config.files=application.yml \
     -Dlogging.level.io.allai=DEBUG \
     -Dlogging.level.io.micronaut=DEBUG \
+    -Dlogging.level.org.h2=DEBUG \
+    -Dlogging.level.root=DEBUG \
     -jar /app/allai.jar server standalone
