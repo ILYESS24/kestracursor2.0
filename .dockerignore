@@ -1,0 +1,59 @@
+# Docker ignore file for ALL AI Railway deployment
+
+# Build artifacts
+build/
+.gradle/
+gradle/
+gradlew
+gradlew.bat
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+docs/
+
+# Test files
+src/test/
+tests/
+e2e-tests/
+
+# Development files
+docker-compose*.yml
+Makefile
+*.env
+.env*
+
+# Railway specific
+railway.json
+railway.toml
+RAILWAY_DEPLOYMENT.md
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.log
+
+# Node modules (for UI)
+ui/node_modules/
+ui/dist/
+ui/build/
+
+# Other
+*.swp
+*.swo
+*~
