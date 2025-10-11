@@ -1,0 +1,132 @@
+name: Validate Configuration
+
+on:
+  push:
+    branches: [ main, allai-clean, develop ]
+  pull_request:
+    branches: [ main, allai-clean ]
+
+jobs:
+  validate-yaml:
+    name: Validate YAML Files
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Validate YAML files
+      run: |
+        echo "Validating YAML files..."
+        find . -name "*.yml" -o -name "*.yaml" | while read file; do
+          echo "Checking $file"
+          python3 -c "import yaml; yaml.safe_load(open('$file'))" || exit 1
+        done
+        
+    - name: Validate Railway configuration
+      run: |
+        echo "Validating railway.json..."
+        python3 -c "import json; json.load(open('railway.json'))" || exit 1
+        
+        echo "Validating railway.toml..."
+        python3 -c "import toml; toml.load('railway.toml')" || exit 1
+
+  validate-docker:
+    name: Validate Docker Files
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Validate Dockerfile
+      run: |
+        echo "Validating Dockerfile..."
+        docker run --rm -i hadolint/hadolint < Dockerfile
+        
+    - name: Validate Dockerfile.railway
+      run: |
+        echo "Validating Dockerfile.railway..."
+        docker run --rm -i hadolint/hadolint < Dockerfile.railway
+
+  validate-gradle:
+    name: Validate Gradle Configuration
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        
+    - name: Validate Gradle files
+      run: |
+        chmod +x ./gradlew
+        ./gradlew tasks --no-daemon
+        ./gradlew dependencies --no-daemon
+
+  check-secrets:
+    name: Check for Secrets
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Check for hardcoded secrets
+      run: |
+        echo "Checking for potential secrets..."
+        
+        # Check for hardcoded API keys
+        if grep -r "sk-[a-zA-Z0-9]" . --exclude-dir=.git; then
+          echo "❌ Found potential OpenAI API key"
+          exit 1
+        fi
+        
+        # Check for hardcoded passwords
+        if grep -r "password.*=.*['\"][^'\"]{8,}['\"]" . --exclude-dir=.git; then
+          echo "❌ Found potential hardcoded password"
+          exit 1
+        fi
+        
+        # Check for hardcoded tokens
+        if grep -r "token.*=.*['\"][a-zA-Z0-9]{20,}['\"]" . --exclude-dir=.git; then
+          echo "❌ Found potential hardcoded token"
+          exit 1
+        fi
+        
+        echo "✅ No obvious secrets found"
+
+  validate-branding:
+    name: Validate ALL AI Branding
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Check for remaining Kestra references
+      run: |
+        echo "Checking for remaining Kestra references..."
+        
+        # Check for case-insensitive kestra references in key files
+        if grep -ri "kestra" README.md | grep -v "ALL AI" | grep -v "allai"; then
+          echo "❌ Found Kestra references in README.md"
+          exit 1
+        fi
+        
+        if grep -ri "kestra" ui/package.json; then
+          echo "❌ Found Kestra references in package.json"
+          exit 1
+        fi
+        
+        if grep -ri "kestra" ui/index.html; then
+          echo "❌ Found Kestra references in index.html"
+          exit 1
+        fi
+        
+        echo "✅ Branding validation passed"

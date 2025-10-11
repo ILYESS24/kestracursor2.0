@@ -1,0 +1,3 @@
+# Python dependencies for ALL AI validation scripts
+PyYAML>=6.0
+toml>=0.10.2
