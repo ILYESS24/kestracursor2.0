@@ -23,6 +23,10 @@ RUN apt-get update -y && \
 COPY --chown=allai:allai docker /
 COPY --chown=allai:allai build/libs/allai-*.jar /app/allai.jar
 
+# Make the JAR executable and create symlink
+RUN chmod +x /app/allai.jar && \
+    ln -sf /app/allai.jar /app/allai
+
 # Install plugins if specified
 RUN if [ -n "${ALL_AI_PLUGINS}" ]; then \
         java -jar /app/allai.jar plugins install ${ALL_AI_PLUGINS} && \

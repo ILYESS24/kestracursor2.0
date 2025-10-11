@@ -10,6 +10,11 @@ RUN groupadd allai && \
     useradd -m -g allai allai
 
 COPY --chown=allai:allai docker /
+COPY --chown=allai:allai build/libs/allai-*.jar /app/allai.jar
+
+# Make the JAR executable and create symlink
+RUN chmod +x /app/allai.jar && \
+    ln -sf /app/allai.jar /app/allai
 
 RUN apt-get update -y && \
     apt-get upgrade -y && \

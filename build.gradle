@@ -453,6 +453,7 @@ jar {
 }
 
 shadowJar {
+    archiveBaseName.set("allai")
     archiveClassifier.set(null)
     mergeServiceFiles()
     zip64 = true
@@ -531,6 +532,7 @@ tasks.register('buildForRailway', Copy) {
     into layout.buildDirectory.dir("railway")
     rename { "allai.jar" }
 }
+
 
 tasks.register('runStandalone', JavaExec) {
     group = "application"

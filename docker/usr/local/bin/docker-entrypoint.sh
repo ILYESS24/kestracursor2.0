@@ -2,4 +2,4 @@
 
 set -e
 
-exec /app/kestra "$@"
+exec /app/allai "$@"
