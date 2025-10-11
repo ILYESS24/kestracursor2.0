@@ -18,8 +18,12 @@ sed -i 's/apply plugin: "com.gorylenko.gradle-git-properties"//' build.gradle
 git init
 git config user.email "build@allai.io"
 git config user.name "ALL AI Build"
+git config --global init.defaultBranch main
 git add .
 git commit -m "Initial commit for ALL AI build" || true
+
+# Ensure the build directory exists
+mkdir -p build/railway
 
 # Build the application with minimal options
 chmod +x ./gradlew
