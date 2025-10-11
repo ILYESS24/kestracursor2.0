@@ -1,4 +1,4 @@
-package io.allai.cli;
+package io.kestra.cli;
 
 import ch.qos.logback.classic.LoggerContext;
 import com.google.common.collect.ImmutableMap;
@@ -34,7 +34,7 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
 @Command(
-    versionProvider = VersionProvider.class,
+    versionProvider = io.kestra.cli.VersionProvider.class,
     mixinStandardHelpOptions = true,
     showDefaultValues = true
 )

@@ -7,7 +7,7 @@ import picocli.CommandLine;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 
-class VersionProvider implements CommandLine.IVersionProvider {
+public class VersionProvider implements CommandLine.IVersionProvider {
     private static io.kestra.core.utils.VersionProvider versionProvider;
 
     public String[] getVersion() {
@@ -17,7 +17,7 @@ class VersionProvider implements CommandLine.IVersionProvider {
     @Singleton
     public static class ContextHelper {
         @Inject
-        private io.allai.core.utils.VersionProvider versionProvider;
+        private io.kestra.core.utils.VersionProvider versionProvider;
 
         @EventListener
         void onStartup(final StartupEvent event) {
