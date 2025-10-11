@@ -12,14 +12,14 @@ COPY gradlew gradlew.bat ./
 COPY gradle/ gradle/
 COPY build.gradle settings.gradle ./
 COPY gradle-docker.properties ./
-COPY build-docker.sh ./
+COPY build-docker.sh build-docker-alt.sh ./
 
 # Copy source code
 COPY . .
 
 # Build the application
-RUN chmod +x ./gradlew build-docker.sh && \
-    ./build-docker.sh
+RUN chmod +x ./gradlew build-docker.sh build-docker-alt.sh && \
+    ./build-docker-alt.sh
 
 # Runtime stage
 FROM eclipse-temurin:21-jre-jammy
