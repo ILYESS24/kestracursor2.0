@@ -48,6 +48,9 @@ RUN apt-get update -y && \
 # Copy docker entrypoint and scripts
 COPY --chown=allai:allai docker /
 
+# Copy Railway configuration
+COPY --chown=allai:allai application-railway.yml /app/application.yml
+
 # Copy the built JAR from builder stage
 COPY --from=builder --chown=allai:allai /app/build/railway/allai.jar /app/allai.jar
 
@@ -78,6 +81,9 @@ EXPOSE 8080
 # Health check (Railway uses dynamic PORT)
 HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=5 \
     CMD curl -f http://localhost:${PORT:-8080}/ping || exit 1
+
+# Create data directory for H2 database
+RUN mkdir -p /app/data && chown -R allai:allai /app/data
 
 # Default command (Railway will override with startCommand from railway.json)
 CMD ["java", "-Xmx1g", "-XX:+UseG1GC", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/allai.jar", "server", "standalone"]

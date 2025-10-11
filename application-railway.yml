@@ -1,0 +1,53 @@
+micronaut:
+  server:
+    port: ${PORT:8080}
+    host: 0.0.0.0
+  application:
+    name: allai
+  http:
+    client:
+      read-idle-timeout: 60s
+      connect-timeout: 30s
+      read-timeout: 60s
+
+allai:
+  server:
+    port: ${PORT:8080}
+    host: 0.0.0.0
+    basic-auth:
+      username: admin@allai.io
+      password: Admin1234
+  repository:
+    type: h2
+  storage:
+    type: local
+    local:
+      basePath: "/app/storage"
+  queue:
+    type: h2
+  tasks:
+    tmpDir:
+      path: /tmp/allai-wd/tmp
+  url: https://${RAILWAY_PUBLIC_DOMAIN:localhost:8080}/
+
+datasources:
+  h2:
+    url: jdbc:h2:file:/app/data/allai;TIME ZONE=UTC;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+    driverClassName: org.h2.Driver
+
+flyway:
+  datasources:
+    h2:
+      enabled: true
+      locations:
+        - classpath:migrations/h2
+      ignore-migration-patterns: "*:missing,*:future"
+      out-of-order: true
+
+logging:
+  level:
+    io.allai: INFO
+    io.micronaut: INFO
+    org.h2: WARN

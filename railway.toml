@@ -24,27 +24,29 @@ variables = {
           username: admin@allai.io
           password: Admin1234
       repository:
-        type: postgres
+        type: h2
       storage:
         type: local
         local:
           basePath: "/app/storage"
       queue:
-        type: postgres
+        type: h2
       tasks:
         tmpDir:
           path: /tmp/allai-wd/tmp
       url: https://${RAILWAY_PUBLIC_DOMAIN}/
     datasources:
-      postgres:
-        url: ${DATABASE_URL}
-        driverClassName: org.postgresql.Driver
+      h2:
+        url: jdbc:h2:file:/app/data/allai;TIME ZONE=UTC;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        username: sa
+        password: ""
+        driverClassName: org.h2.Driver
     flyway:
       datasources:
-        postgres:
+        h2:
           enabled: true
           locations:
-            - classpath:migrations/postgres
+            - classpath:migrations/h2
           ignore-migration-patterns: "*:missing,*:future"
           out-of-order: true
   """
@@ -65,27 +67,29 @@ variables = {
           username: admin@allai.io
           password: Admin1234
       repository:
-        type: postgres
+        type: h2
       storage:
         type: local
         local:
           basePath: "/app/storage"
       queue:
-        type: postgres
+        type: h2
       tasks:
         tmpDir:
           path: /tmp/allai-wd/tmp
       url: https://${RAILWAY_PUBLIC_DOMAIN}/
     datasources:
-      postgres:
-        url: ${DATABASE_URL}
-        driverClassName: org.postgresql.Driver
+      h2:
+        url: jdbc:h2:file:/app/data/allai;TIME ZONE=UTC;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+        username: sa
+        password: ""
+        driverClassName: org.h2.Driver
     flyway:
       datasources:
-        postgres:
+        h2:
           enabled: true
           locations:
-            - classpath:migrations/postgres
+            - classpath:migrations/h2
           ignore-migration-patterns: "*:missing,*:future"
           out-of-order: true
   """
