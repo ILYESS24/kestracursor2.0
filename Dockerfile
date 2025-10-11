@@ -11,13 +11,15 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
 COPY gradlew gradlew.bat ./
 COPY gradle/ gradle/
 COPY build.gradle settings.gradle ./
+COPY gradle-docker.properties ./
+COPY build-docker.sh ./
 
 # Copy source code
 COPY . .
 
 # Build the application
-RUN chmod +x ./gradlew && \
-    ./gradlew build --no-daemon
+RUN chmod +x ./gradlew build-docker.sh && \
+    ./build-docker.sh
 
 # Runtime stage
 FROM eclipse-temurin:21-jre-jammy

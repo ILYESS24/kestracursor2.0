@@ -18,8 +18,11 @@ build/reports/
 .DS_Store
 Thumbs.db
 
-# Git
-.git/
+# Git (keep .git for build, but ignore some files)
+.git/refs/
+.git/logs/
+.git/hooks/
+.git/objects/
 .gitignore
 
 # Documentation
