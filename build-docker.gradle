@@ -9,9 +9,4 @@ System.setProperty('gitProperties.enabled', 'false')
 System.setProperty('gitProperties.generateGitPropertiesFile', 'false')
 System.setProperty('gitProperties.failOnNoGitDirectory', 'false')
 
-// Ensure no Git properties are generated
-tasks.whenTaskAdded { task ->
-    if (task.name == 'generateGitProperties') {
-        task.enabled = false
-    }
-}
+println "Docker build: Git properties disabled"
