@@ -3,7 +3,7 @@ builder = "dockerfile"
 dockerfilePath = "Dockerfile.debug"
 
 [deploy]
-startCommand = "/app/debug-startup.sh"
+startCommand = "java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom -jar /app/allai.jar server standalone"
 healthcheckPath = "/ping"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"

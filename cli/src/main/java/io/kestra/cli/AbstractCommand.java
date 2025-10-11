@@ -1,4 +1,4 @@
-package io.kestra.cli;
+package io.allai.cli;
 
 import ch.qos.logback.classic.LoggerContext;
 import com.google.common.collect.ImmutableMap;

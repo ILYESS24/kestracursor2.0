@@ -29,7 +29,7 @@ import java.util.concurrent.Callable;
 @CommandLine.Command(
     name = "allai",
 
-    versionProvider = VersionProvider.class,
+    versionProvider = io.allai.cli.VersionProvider.class,
     parameterListHeading = "%nParameters:%n",
     optionListHeading = "%nOptions:%n",
     commandListHeading = "%nCommands:%n",

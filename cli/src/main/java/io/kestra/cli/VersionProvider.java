@@ -17,7 +17,7 @@ class VersionProvider implements CommandLine.IVersionProvider {
     @Singleton
     public static class ContextHelper {
         @Inject
-        private io.kestra.core.utils.VersionProvider versionProvider;
+        private io.allai.core.utils.VersionProvider versionProvider;
 
         @EventListener
         void onStartup(final StartupEvent event) {
