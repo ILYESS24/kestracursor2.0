@@ -1,35 +1,60 @@
 #!/bin/bash
 
-# Ultra-simple build script for Docker - no init scripts, no exclusions
+# Ultra simple build script for Docker - minimal approach
 set -e
 
-echo "🔨 Building ALL AI for Docker (ultra-simple method)..."
-
-# Backup original build.gradle
-cp build.gradle build.gradle.backup
-
-# Remove the Git properties plugin from build.gradle
-sed -i 's/id "com.gorylenko.gradle-git-properties" version "2.5.3"//' build.gradle
-
-# Also remove any apply plugin lines for git properties
-sed -i 's/apply plugin: "com.gorylenko.gradle-git-properties"//' build.gradle
-
-# Create a real Git repository with a commit for Vite
-git init
-git config user.email "build@allai.io"
-git config user.name "ALL AI Build"
-git config --global init.defaultBranch main
-git add .
-git commit -m "Initial commit for ALL AI build" || true
+echo "🔨 Building ALL AI for Docker (ultra simple method)..."
 
 # Ensure the build directory exists
 mkdir -p build/railway
 
-# Build the application with minimal options
-chmod +x ./gradlew
-./gradlew buildForRailway --no-daemon
+# Set environment variables for build
+export GRADLE_OPTS="-Xmx2g -XX:MaxMetaspaceSize=512m -Dorg.gradle.daemon=false"
+export JAVA_OPTS="-Xmx2g -XX:MaxMetaspaceSize=512m"
 
-# Restore original build.gradle
-mv build.gradle.backup build.gradle
+# Initialize Git if needed (for Vite build)
+if [ ! -d ".git" ]; then
+    echo "Initializing Git repository for build..."
+    git init
+    git config user.email "build@allai.io"
+    git config user.name "ALL AI Build"
+    git config --global init.defaultBranch main
+    git add .
+    git commit -m "Initial commit for ALL AI build" || echo "Git commit failed, continuing..."
+fi
+
+# Build the application
+chmod +x ./gradlew
+echo "Starting Gradle build..."
+./gradlew clean build --no-daemon \
+    --gradle-user-home=/tmp/gradle-home \
+    --build-cache \
+    --parallel \
+    --stacktrace
+
+# Find the JAR file
+JAR_PATH=""
+if [ -f "build/libs/allai.jar" ]; then
+    JAR_PATH="build/libs/allai.jar"
+elif [ -f "cli/build/libs/allai.jar" ]; then
+    JAR_PATH="cli/build/libs/allai.jar"
+else
+    # Find any JAR file with allai in the name
+    JAR_PATH=$(find . -name "*allai*.jar" -type f | head -1)
+fi
+
+if [ -z "$JAR_PATH" ] || [ ! -f "$JAR_PATH" ]; then
+    echo "❌ Error: JAR file not found"
+    echo "Searching for JAR files..."
+    find . -name "*.jar" -type f | head -10
+    exit 1
+fi
+
+# Copy JAR to railway directory
+cp "$JAR_PATH" build/railway/allai.jar
+
+echo "✅ JAR file created successfully: build/railway/allai.jar"
+echo "Source JAR: $JAR_PATH"
+ls -la build/railway/allai.jar
 
 echo "✅ Build completed successfully!"
