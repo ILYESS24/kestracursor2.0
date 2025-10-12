@@ -117,7 +117,7 @@ Create `ui/.env.development.local` for environment variables.
 ### Backend
 
 - **Local mode**: `./gradlew runLocal` (uses H2 database)
-- **Standalone mode**: Use VSCode Run and Debug with main class `io.allai.cli.App` and args `server standalone`
+- **Standalone mode**: Use VSCode Run and Debug with main class `io.kestra.cli.App` and args `server standalone`
 
 ### Frontend
 

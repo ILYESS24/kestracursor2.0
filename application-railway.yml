@@ -48,7 +48,7 @@ flyway:
 
 logging:
   level:
-    io.allai: DEBUG
+    io.kestra: DEBUG
     io.micronaut: DEBUG
     org.h2: DEBUG
     root: DEBUG

@@ -49,7 +49,7 @@ java -jar /app/allai.jar --help || echo "JAR help command failed"
 echo "🚀 Starting ALL AI with debug output..."
 exec java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom \
     -Dmicronaut.config.files=application.yml \
-    -Dlogging.level.io.allai=DEBUG \
+    -Dlogging.level.io.kestra=DEBUG \
     -Dlogging.level.io.micronaut=DEBUG \
     -Dlogging.level.org.h2=DEBUG \
     -Dlogging.level.root=DEBUG \
