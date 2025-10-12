@@ -77,7 +77,7 @@ allprojects {
     }
 
     if (it.name != 'platform') {
-        group = "io.allai"
+        group = "io.kestra"
 
         java {
             sourceCompatibility = targetJavaVersion

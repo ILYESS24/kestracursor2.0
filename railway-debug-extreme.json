@@ -5,7 +5,7 @@
     "dockerfilePath": "Dockerfile.railway"
   },
   "deploy": {
-    "startCommand": "java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom -Dlogging.level.io.allai=DEBUG -Dlogging.level.io.micronaut=DEBUG -Dlogging.level.org.h2=DEBUG -Dlogging.level.root=DEBUG -jar /app/allai.jar server standalone",
+    "startCommand": "java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom -Dlogging.level.io.kestra=DEBUG -Dlogging.level.io.micronaut=DEBUG -Dlogging.level.org.h2=DEBUG -Dlogging.level.root=DEBUG -jar /app/allai.jar server standalone",
     "healthcheckPath": "/ping",
     "healthcheckTimeout": 300,
     "restartPolicyType": "ON_FAILURE",

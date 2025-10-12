@@ -65,7 +65,7 @@ flyway:
 
 ```bash
 # Plugins (optionnel)
-ALL_AI_PLUGINS=io.allai.plugin.aws,io.allai.plugin.gcp
+ALL_AI_PLUGINS=io.kestra.plugin.aws,io.kestra.plugin.gcp
 
 # Python libraries (optionnel)
 PYTHON_LIBRARIES=pandas,numpy,requests
