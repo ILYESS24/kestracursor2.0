@@ -50,7 +50,7 @@ idea {
 /**********************************************************************************************************************\
  * Main
  **********************************************************************************************************************/
-final mainClassName = "io.allai.cli.App"
+final mainClassName = "io.kestra.cli.App"
 final targetJavaVersion = JavaVersion.VERSION_21
 
 application {
