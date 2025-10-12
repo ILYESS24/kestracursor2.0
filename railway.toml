@@ -1,6 +1,6 @@
 [build]
 builder = "dockerfile"
-dockerfilePath = "Dockerfile.debug"
+dockerfilePath = "Dockerfile.railway"
 
 [deploy]
 startCommand = "java -Xmx1g -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom -jar /app/allai.jar server standalone"

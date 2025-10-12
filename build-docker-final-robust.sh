@@ -31,20 +31,22 @@ export JAVA_OPTS="-Xmx2g -XX:MaxMetaspaceSize=512m"
 
 # Build the application with robust options
 chmod +x ./gradlew
-./gradlew clean buildForRailway --no-daemon \
+./gradlew clean build --no-daemon \
     --gradle-user-home=/tmp/gradle-home \
     --build-cache \
     --parallel
 
-# Verify the JAR was created
-if [ ! -f "build/railway/allai.jar" ]; then
-    echo "❌ Error: JAR file not found at build/railway/allai.jar"
-    echo "Available files in build/railway/:"
-    ls -la build/railway/ || echo "Directory does not exist"
+# Verify the JAR was created and copy it to railway directory
+if [ ! -f "build/libs/allai.jar" ]; then
+    echo "❌ Error: JAR file not found at build/libs/allai.jar"
     echo "Available files in build/libs/:"
     ls -la build/libs/ || echo "Directory does not exist"
     exit 1
 fi
+
+# Create railway directory and copy JAR
+mkdir -p build/railway
+cp build/libs/allai.jar build/railway/allai.jar
 
 echo "✅ JAR file created successfully: build/railway/allai.jar"
 ls -la build/railway/allai.jar
