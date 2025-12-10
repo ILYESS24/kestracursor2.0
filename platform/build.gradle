@@ -23,7 +23,7 @@ dependencies {
     def flyingSaucerVersion = "10.0.0"
     def jacksonVersion = "2.20.0"
     def jacksonAnnotationsVersion = "2.20"
-    def jugVersion = "5.1.1"
+    def jugVersion = "5.2.0"
     def langchain4jVersion = "1.7.1"
     def langchain4jCommunityVersion = "1.7.1-beta14"
 
